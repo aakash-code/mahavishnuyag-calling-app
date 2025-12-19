@@ -13,22 +13,21 @@
  */
 
 /**
- * RUN THIS FIRST! Click Run button in Apps Script editor.
- * This authorizes the script and installs the menu.
+ * RUN THIS FIRST to authorize the script!
+ * After running, close and reopen your Google Sheet.
  */
-function installMenu() {
-  createMenu();
-  SpreadsheetApp.getActiveSpreadsheet().toast(
-    'Menu installed! Close and reopen the sheet, or look for "📞 Lead Management" in the menu bar.',
-    '✅ Success',
-    5
-  );
+function authorize() {
+  // This just accesses the spreadsheet to trigger authorization
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const name = ss.getName();
+  Logger.log('✅ Authorization complete for: ' + name);
+  Logger.log('Now close and reopen your Google Sheet to see the menu.');
 }
 
 /**
- * Creates the custom menu - called by onOpen and installMenu
+ * Runs automatically when spreadsheet opens (after authorization)
  */
-function createMenu() {
+function onOpen() {
   SpreadsheetApp.getUi()
     .createMenu('📞 Lead Management')
     .addItem('Distribute New Leads', 'distributeLeads')
@@ -36,13 +35,6 @@ function createMenu() {
     .addSeparator()
     .addItem('Reset All Assignments', 'clearAssignments')
     .addToUi();
-}
-
-/**
- * Runs automatically when spreadsheet opens (after authorization)
- */
-function onOpen() {
-  createMenu();
 }
 
 /**

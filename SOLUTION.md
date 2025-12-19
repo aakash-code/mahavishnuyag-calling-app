@@ -33,24 +33,25 @@ Simple system: Volunteers call → Ask "Will you attend?" → Mark **Yes / No** 
 1. Extensions → Apps Script
 2. Delete any existing code, paste the code below
 3. Save (Ctrl+S)
-4. Select `installMenu` from the dropdown (next to "Run" button)
-5. Click **Run** → Authorize when prompted
-6. Go back to your Sheet - menu appears!
+4. Select **`authorize`** from the dropdown (next to "Run" button)
+5. Click **Run** → Click "Review permissions" → Select your account → "Allow"
+6. **Close the Google Sheet tab completely**
+7. **Reopen the Google Sheet** - menu will appear!
 
 ```javascript
 /**
  * Yagna Attendance Confirmation - Lead Distribution
- *
- * FIRST TIME: Run "installMenu" function, then authorize when prompted.
+ * FIRST TIME: Run "authorize" function, then close and reopen the sheet.
  */
 
-// RUN THIS FIRST from the dropdown menu!
-function installMenu() {
-  createMenu();
-  SpreadsheetApp.getActiveSpreadsheet().toast('Menu installed! Look for 📞 Lead Management in menu bar.', '✅ Success', 5);
+// RUN THIS FIRST to authorize!
+function authorize() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  Logger.log('✅ Authorized! Now close and reopen the sheet.');
 }
 
-function createMenu() {
+// Menu appears automatically after authorization
+function onOpen() {
   SpreadsheetApp.getUi()
     .createMenu('📞 Lead Management')
     .addItem('Distribute New Leads', 'distributeLeads')
@@ -58,10 +59,6 @@ function createMenu() {
     .addSeparator()
     .addItem('Reset All Assignments', 'clearAssignments')
     .addToUi();
-}
-
-function onOpen() {
-  createMenu();
 }
 
 function distributeLeads() {
