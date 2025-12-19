@@ -7,10 +7,28 @@
  * SETUP:
  * 1. Create Google Sheet with tabs: "Yagna_Leads" and "Volunteers"
  * 2. Extensions → Apps Script → Paste this code → Save
- * 3. Refresh sheet to see "📞 Lead Management" menu
+ * 3. Run "installMenu" function once (click Run button)
+ * 4. Authorize when prompted
+ * 5. Close and reopen the sheet - menu will appear automatically
  */
 
-function onOpen() {
+/**
+ * RUN THIS FIRST! Click Run button in Apps Script editor.
+ * This authorizes the script and installs the menu.
+ */
+function installMenu() {
+  createMenu();
+  SpreadsheetApp.getActiveSpreadsheet().toast(
+    'Menu installed! Close and reopen the sheet, or look for "📞 Lead Management" in the menu bar.',
+    '✅ Success',
+    5
+  );
+}
+
+/**
+ * Creates the custom menu - called by onOpen and installMenu
+ */
+function createMenu() {
   SpreadsheetApp.getUi()
     .createMenu('📞 Lead Management')
     .addItem('Distribute New Leads', 'distributeLeads')
@@ -18,6 +36,13 @@ function onOpen() {
     .addSeparator()
     .addItem('Reset All Assignments', 'clearAssignments')
     .addToUi();
+}
+
+/**
+ * Runs automatically when spreadsheet opens (after authorization)
+ */
+function onOpen() {
+  createMenu();
 }
 
 /**

@@ -29,14 +29,28 @@ Simple system: Volunteers call → Ask "Will you attend?" → Mark **Yes / No** 
 
 ## 2. Google Apps Script
 
-**Setup:** Extensions → Apps Script → Paste code → Save → Refresh sheet
+**Setup:**
+1. Extensions → Apps Script
+2. Delete any existing code, paste the code below
+3. Save (Ctrl+S)
+4. Select `installMenu` from the dropdown (next to "Run" button)
+5. Click **Run** → Authorize when prompted
+6. Go back to your Sheet - menu appears!
 
 ```javascript
 /**
  * Yagna Attendance Confirmation - Lead Distribution
+ *
+ * FIRST TIME: Run "installMenu" function, then authorize when prompted.
  */
 
-function onOpen() {
+// RUN THIS FIRST from the dropdown menu!
+function installMenu() {
+  createMenu();
+  SpreadsheetApp.getActiveSpreadsheet().toast('Menu installed! Look for 📞 Lead Management in menu bar.', '✅ Success', 5);
+}
+
+function createMenu() {
   SpreadsheetApp.getUi()
     .createMenu('📞 Lead Management')
     .addItem('Distribute New Leads', 'distributeLeads')
@@ -44,6 +58,10 @@ function onOpen() {
     .addSeparator()
     .addItem('Reset All Assignments', 'clearAssignments')
     .addToUi();
+}
+
+function onOpen() {
+  createMenu();
 }
 
 function distributeLeads() {
